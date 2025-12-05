@@ -1,0 +1,74 @@
+﻿@page "/"
+@using Galaxy.Security.UI.Services
+@using Microsoft.AspNetCore.Components.Authorization
+@attribute [Authorize]
+
+@inject HttpClient http
+@inject AuthenticationStateProvider Auth
+@inject NavigationManager Navegador
+@inject IToastService ToastService
+
+<PageTitle>Home</PageTitle>
+
+<div class="home-page" style="background-image:url('@BackgroundUrl')">
+    <div class="overlay"></div>
+
+    <header class="topbar">
+        <div class="brand">
+            <img src="/imagenes/Logo.png" class="logo" />
+            <span class="app-name">Panel principal</span>
+        </div>
+
+        <div class="user-cta">
+            <span class="hello">Hola, @DisplayName</span>
+        </div>
+    </header>
+
+    <main class="content">
+        <div class="button-grid">
+            <button class="tile" @onclick="GoToRegistroReclamo" aria-label="Registrar Reclamo">
+                <i class="bi bi-clipboard2-pulse-fill"></i>
+                <span>Registrar Reclamo</span>
+            </button>
+
+            <button class="tile" @onclick="GoToConsultarReclamo" aria-label="Consultar Reclamo">
+                <i class="bi bi-bicycle"></i>
+                <span>Consultar Reclamo</span>
+            </button>
+
+            <button class="tile tile-danger" @onclick="CerrarSesion" aria-label="Cerrar Sesión">
+                <i class="bi bi-power"></i>
+                <span>Cerrar Sesión</span>
+            </button>
+        </div>
+    </main>
+</div>
+
+@code {
+     private string DisplayName = "Usuario";
+     private string BackgroundUrl = string.Empty;
+
+    protected override async Task OnInitializedAsync()
+    {
+
+    }
+
+    public void GoToRegistroUsuario() => Navegador.NavigateTo("/usuario/nuevo");
+    public void GoToRegistroReclamo() => Navegador.NavigateTo("/reclamo/nuevo");
+    public void GoToConsultarReclamo() => Navegador.NavigateTo("/reclamo/consultar");
+
+    public async Task CerrarSesion()
+    {
+        // try
+        // {
+        //     var authService = (AuthenticationService)Auth;
+        //     await authService.Logout();
+        //     Navegador.NavigateTo("/");
+        // }
+        // catch (Exception ex)
+        // {
+        //     Console.WriteLine($"Error al cerrar sesión: {ex.Message}");
+        //     ToastService.ShowError("Ocurrió un error inesperado al cerrar sesión.");
+        // }
+    }
+}

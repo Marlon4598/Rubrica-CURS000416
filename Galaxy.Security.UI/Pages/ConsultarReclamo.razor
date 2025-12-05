@@ -1,0 +1,50 @@
+﻿@page "/reclamo/consultar"
+@attribute [Authorize]
+@using Galaxy.Security.UI.Services
+@using Microsoft.AspNetCore.Components.Authorization
+@inject HttpClient http
+@inject IToastService ToastService
+<div class="page">
+    <div class="form-card">
+        <div class="form-header">
+            <i class="bi bi-search"></i>
+            <h2>Consultar reclamo</h2>
+            <p class="subtitle">Ingresa el código y busca</p>
+        </div>
+
+        <EditForm Model="ReclamoModel" OnValidSubmit="OnConsultarReclamo">
+            <DataAnnotationsValidator /> @* valida sin mostrar mensajes *@
+
+            <div class="field">
+                <label class="sr-only" for="cod">Código del reclamo</label>
+                <i class="bi bi-upc-scan"></i>
+                <input id="cod"
+                       class="input"
+                       type="text"
+                       placeholder="Código del reclamo"
+                       @bind="ReclamoModel.Codigo" />
+            </div>
+
+            <div class="actions">
+                <button type="submit" class="btn-primary">
+                    <i class="bi bi-check2-circle"></i> Consultar
+                </button>
+                <button type="button" class="btn-ghost" @onclick="GoToMenu">
+                    <i class="bi bi-arrow-left"></i> Regresar
+                </button>
+            </div>
+        </EditForm>
+    </div>
+
+    @if (ReclamoModel.Resultado != null)
+    {
+        <section class="result-card">
+            <h3><i class="bi bi-clipboard-check"></i> Resultado</h3>
+            <div class="result-grid">
+                <p><strong>Código:</strong> @ReclamoModel.Resultado.Codigo</p>
+                <p><strong>Descripción:</strong> @ReclamoModel.Resultado.Descripcion</p>
+                <p><strong>Fecha:</strong> @ReclamoModel.Resultado.Fecha</p>
+            </div>
+        </section>
+    }
+</div>

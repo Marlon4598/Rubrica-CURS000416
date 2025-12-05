@@ -1,0 +1,76 @@
+﻿@page "/login"
+@using System
+
+<div class="auth-page" style="background-image:url('@BackgroundUrl')">
+    <div class="overlay"></div>
+
+    <div class="form-container">
+        <div class="brand">
+
+            <img src="/imagenes/Logo.png" alt="Sistema de Gestión de Reclamos" /><br />
+            <h2 class="title">Bienvenido(a)</h2>
+        </div>
+
+        <EditForm Model="UserModel" OnValidSubmit="OnLogin">
+            <div class="input-wrapper">
+                <i class="bi bi-person"></i>
+                <input type="text"
+                       class="input-field"
+                       placeholder="Usuario"
+                       aria-label="Usuario"
+                       @bind="UserModel.UserName" />
+            </div>
+            <br />
+            <div class="input-wrapper">
+                <i class="bi bi-lock"></i>
+                <input type="password"
+                       class="input-field"
+                       placeholder="Contraseña"
+                       aria-label="Contraseña"
+                       @bind="UserModel.Password" />
+            </div>
+
+            <button type="submit" class="btn-submit">
+                <i class="bi bi-box-arrow-in-right"></i>
+                Iniciar sesión
+            </button>
+
+            @* Si quieres mostrar un registro:
+            <button type="button" class="btn-portal" @onclick="() => Nav.NavigateTo("/register")">
+                <i class="bi bi-person-circle"></i>
+                Registrar usuario
+            </button>
+            *@
+        </EditForm>
+
+        <p class="legal">
+            Al continuar aceptas los <a href="/terms">Términos</a> y la <a href="/privacy">Política</a>.
+        </p>
+    </div>
+</div>
+
+@code {
+    // Temáticas para el fondo aleatorio (Unsplash)
+    private static readonly string[] BgTopics = new[]
+    {
+        "modern+architecture", "peru+city", "peru+mountains",
+        "home+interior", "housing", "urban+night",
+        "green+architecture", "city+sunset"
+    };
+
+    private string BackgroundUrl = string.Empty;
+
+    // Si prefieres imágenes locales, crea /wwwroot/img/login y usa rutas locales:
+    // private static readonly string[] LocalImages = new[] { "img/login/bg1.jpg", "img/login/bg2.jpg", ... };
+
+    protected override void OnInitialized()
+    {
+        var rnd = new Random();
+        var topic = BgTopics[rnd.Next(BgTopics.Length)];
+        // Para locales: BackgroundUrl = LocalImages[rnd.Next(LocalImages.Length)];
+        BackgroundUrl = $"https://source.unsplash.com/1920x1080/?{topic}";
+    }
+
+    // Descomenta si usas el botón Registrar
+    // [Inject] private NavigationManager Nav { get; set; } = default!;
+}

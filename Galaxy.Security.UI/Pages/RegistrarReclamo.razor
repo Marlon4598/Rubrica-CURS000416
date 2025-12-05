@@ -1,0 +1,50 @@
+﻿@page "/reclamo/nuevo"
+@attribute [Authorize]
+@using Galaxy.Security.UI.Services
+@using Microsoft.AspNetCore.Components.Authorization
+@inject HttpClient http
+@inject IToastService ToastService
+
+<PageTitle>Registro Reclamo</PageTitle>
+
+<div class="page">
+    <div class="form-card">
+        <div class="form-header">
+            <i class="bi bi-clipboard2-plus-fill"></i>
+            <h2>Registrar reclamo</h2>
+            <p class="subtitle">Completa los datos y guarda</p>
+        </div>
+
+        <EditForm Model="ReclamoModel" OnValidSubmit="OnRegistrarReclamo">
+            <DataAnnotationsValidator />  @* valida sin mostrar mensajes *@
+
+            <div class="field">
+                <label class="sr-only" for="desc">Descripción</label>
+                <i class="bi bi-text-left"></i>
+                <input id="desc"
+                       class="input"
+                       type="text"
+                       placeholder="Descripción del reclamo"
+                       @bind="ReclamoModel.Descripcion" />
+            </div>
+
+            <div class="field">
+                <label class="sr-only" for="fec">Fecha</label>
+                <i class="bi bi-calendar-event"></i>
+                <input id="fec"
+                       class="input"
+                       type="date"
+                       @bind="ReclamoModel.Fecha" />
+            </div>
+
+            <div class="actions">
+                <button type="submit" class="btn-primary">
+                    <i class="bi bi-check2-circle"></i> Registrar
+                </button>
+                <button type="button" class="btn-ghost" @onclick="GoToMenu">
+                    <i class="bi bi-arrow-left"></i> Regresar
+                </button>
+            </div>
+        </EditForm>
+    </div>
+</div>
